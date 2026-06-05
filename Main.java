@@ -5,6 +5,7 @@ public class Main {
     static Scanner sc = new Scanner(System.in);
     static int totalAltas = 0;
     static int totalBajas = 0;
+
     public static void main(String[] args) {
         String[][] celdas1 = new String[5][5];
         String[][] celdas2 = new String[5][5];
@@ -19,8 +20,6 @@ public class Main {
         while (true) {
             menu();
             int opcion = Integer.parseInt(sc.nextLine());
-            limpiarPantalla();
-            esperar();
             switch (opcion) {
                 case 1:
                     altas(celdas1, celdas2, celdas3, celdas4);
@@ -54,8 +53,6 @@ public class Main {
                     System.out.println("¿Qué patio desea imprimir?");
                     menuImprimir();
                     int opcionImprimir = Integer.parseInt(sc.nextLine());
-                    limpiarPantalla();
-                    esperar();
                     switch (opcionImprimir) {
                         case 1:
                             imprimirMatriz(celdas1);
@@ -82,6 +79,8 @@ public class Main {
                 default:
                     System.out.println("Opción no válida.");
             }
+            esperar();
+            limpiarPantalla();
         }
     }
 
@@ -197,7 +196,7 @@ public class Main {
         if (eliminarPPL(nombre, celdas1) || eliminarPPL(nombre, celdas2) || eliminarPPL(nombre, celdas3)
                 || eliminarPPL(nombre, celdas4)) {
             System.out.println("PPL dado de baja correctamente.");
-            totalBajas++; 
+            totalBajas++;
         } else {
             System.out.println("No se encontró el PPL.");
         }
