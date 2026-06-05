@@ -250,14 +250,10 @@ public class Main {
     public static void ubicacionPPL(String[][] celdas) {
         System.out.print("Ingrese el nombre del PPL: ");
         String PPL = sc.nextLine();
-
         for (int i = 0; i < celdas.length; i++) {
             for (int j = 0; j < celdas[i].length; j++) {
-                if (celdas[i][j] != null &&
-                        celdas[i][j].equalsIgnoreCase(PPL)) {
-
-                    System.out.println(
-                            "El PPL " + PPL + " se encuentra en la Celda " + (j + 1) + " del Pasillo " + (i + 1));
+                if (celdas[i][j] != null && celdas[i][j].equalsIgnoreCase(PPL)) {
+            System.out.println("El PPL " + PPL + " se encuentra en la Celda " + (j + 1) + " del Pasillo " + (i + 1));
                     return;
                 }
             }
