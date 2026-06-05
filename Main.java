@@ -3,7 +3,8 @@ import java.util.Arrays;
 
 public class Main {
     static Scanner sc = new Scanner(System.in);
-
+    static int totalAltas = 0;
+    static int totalBajas = 0;
     public static void main(String[] args) {
         String[][] celdas1 = new String[5][5];
         String[][] celdas2 = new String[5][5];
@@ -19,6 +20,7 @@ public class Main {
             menu();
             int opcion = Integer.parseInt(sc.nextLine());
             limpiarPantalla();
+            esperar();
             switch (opcion) {
                 case 1:
                     altas(celdas1, celdas2, celdas3, celdas4);
@@ -52,6 +54,8 @@ public class Main {
                     System.out.println("¿Qué patio desea imprimir?");
                     menuImprimir();
                     int opcionImprimir = Integer.parseInt(sc.nextLine());
+                    limpiarPantalla();
+                    esperar();
                     switch (opcionImprimir) {
                         case 1:
                             imprimirMatriz(celdas1);
@@ -148,22 +152,29 @@ public class Main {
         String sJuridica = sc.nextLine();
         System.out.print("Ingrese la edad del PPL: ");
         int edad = Integer.parseInt(sc.nextLine());
+        if (edad <= 18) {
+            System.out.println("Dee ser mayor a 18 años.");
+            return;
+        }
         System.out.print("Pertenece a la comunidad LGTBIQ+ : S/N");
         String orientacionSexual = sc.nextLine();
         if (sJuridica.equalsIgnoreCase("Sindicado")) {
             System.out.println("Alta del patio 1");
             asignarCelda(celdas1, PPL);
+            totalAltas++;
         } else if (sJuridica.equalsIgnoreCase("Condenado") && edad >= 50) {
             System.out.println("Alta del patio 2");
             asignarCelda(celdas2, PPL);
+            totalAltas++;
         } else if (sJuridica.equalsIgnoreCase("Condenado") && orientacionSexual.equalsIgnoreCase("S")) {
             System.out.println("Alta del patio 3");
             asignarCelda(celdas3, PPL);
+            totalAltas++;
         } else {
             System.out.println("Alta del patio 4");
             asignarCelda(celdas4, PPL);
+            totalAltas++;
         }
-        
 
     }
 
@@ -181,11 +192,12 @@ public class Main {
     }
 
     public static void bajas(String[][] celdas1, String[][] celdas2, String[][] celdas3, String[][] celdas4) {
-        System.out.print("Ingrese el nombre del PPL a retirar: ");
+        System.out.print("Ingrese el nombre del PPL a dar de baja: ");
         String nombre = sc.nextLine();
         if (eliminarPPL(nombre, celdas1) || eliminarPPL(nombre, celdas2) || eliminarPPL(nombre, celdas3)
                 || eliminarPPL(nombre, celdas4)) {
-            System.out.println("PPL eliminado correctamente.");
+            System.out.println("PPL dado de baja correctamente.");
+            totalBajas++; 
         } else {
             System.out.println("No se encontró el PPL.");
         }
@@ -209,10 +221,13 @@ public class Main {
         int totalPatio3 = contarPPL(celdas3);
         int totalPatio4 = contarPPL(celdas4);
 
-        int total = totalPatio1 + totalPatio2 + totalPatio3 + totalPatio4;
+        int totalActual = totalPatio1 + totalPatio2 + totalPatio3 + totalPatio4;
 
         System.out.println("=====PARTE GENERAL=====");
-        System.out.println("Total de PPL: " + total);
+        System.out.println("Total de PPL: " + totalActual);
+        System.out.println("Total altas: " + totalAltas);
+        System.out.println("Total bajas: " + totalBajas);
+        System.out.println("=====PARTE POR PATIOS=====");
         System.out.println("Total patio 1: " + totalPatio1);
         System.out.println("Total patio 2: " + totalPatio2);
         System.out.println("Total patio 3: " + totalPatio3);
