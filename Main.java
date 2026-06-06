@@ -152,7 +152,7 @@ public class Main {
         System.out.print("Ingrese la edad del PPL: ");
         int edad = Integer.parseInt(sc.nextLine());
         if (edad <= 18) {
-            System.out.println("Dee ser mayor a 18 años.");
+            System.out.println("Debe ser mayor a 18 años.");
             return;
         }
         System.out.print("Pertenece a la comunidad LGTBIQ+ : S/N");
