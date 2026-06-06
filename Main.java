@@ -193,8 +193,7 @@ public class Main {
     public static void bajas(String[][] celdas1, String[][] celdas2, String[][] celdas3, String[][] celdas4) {
         System.out.print("Ingrese el nombre del PPL a dar de baja: ");
         String nombre = sc.nextLine();
-        if (eliminarPPL(nombre, celdas1) || eliminarPPL(nombre, celdas2) || eliminarPPL(nombre, celdas3)
-                || eliminarPPL(nombre, celdas4)) {
+        if (eliminarPPL(nombre, celdas1) || eliminarPPL(nombre, celdas2) || eliminarPPL(nombre, celdas3) || eliminarPPL(nombre, celdas4)) {
             System.out.println("PPL dado de baja correctamente.");
             totalBajas++;
         } else {
